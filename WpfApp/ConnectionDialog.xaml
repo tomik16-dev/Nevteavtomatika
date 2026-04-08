@@ -1,0 +1,52 @@
+<!-- ConnectionDialog.xaml -->
+<Window x:Class="NefteAvtomatika.ConnectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройка подключения к БД"
+        Height="270" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Строка подключения к SQL Server:"
+                   FontSize="13" Foreground="#546E7A" Margin="0,0,0,6"/>
+
+        <TextBox Grid.Row="1" x:Name="tbConnStr"
+                 Height="32" Padding="6,4" FontSize="12"
+                 BorderBrush="#CFD8DC" BorderThickness="1"
+                 FontFamily="Consolas"/>
+
+        <TextBlock Grid.Row="2" Margin="0,6,0,0" FontSize="11" Foreground="#90A4AE"
+                   TextWrapping="Wrap">
+            Пример: Server=.\SQLEXPRESS;Database=NefteAvtomatika;Integrated Security=True;
+        </TextBlock>
+
+        <Border Grid.Row="3" x:Name="borderStatus"
+                CornerRadius="4" Padding="10,6" Margin="0,12,0,0"
+                Visibility="Collapsed">
+            <TextBlock x:Name="tbTestResult" FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Проверить" Width="100" Height="34" Margin="0,0,8,0"
+                    Background="#546E7A" Foreground="White" BorderThickness="0"
+                    FontSize="13" Cursor="Hand" Click="BtnTest_Click"/>
+            <Button Content="Сохранить" Width="100" Height="34" Margin="0,0,8,0"
+                    Background="#1565C0" Foreground="White" BorderThickness="0"
+                    FontSize="13" Cursor="Hand" Click="BtnSave_Click"/>
+            <Button Content="Отмена"   Width="90"  Height="34"
+                    Background="#CFD8DC" Foreground="#37474F" BorderThickness="0"
+                    FontSize="13" Cursor="Hand" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
