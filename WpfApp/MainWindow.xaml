@@ -111,7 +111,7 @@
                     BorderBrush="#CFD8DC">
 
             <!-- ======= ВКЛАДКА: СОТРУДНИКИ ======= -->
-            <TabItem Header="  👤  Сотрудники  " FontSize="13">
+            <TabItem Header="  👤  Рабочие  " FontSize="13">
                 <Grid Margin="10">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
